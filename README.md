@@ -1,37 +1,42 @@
-<<<<<<< HEAD
-<<<<<<< Updated upstream
-=======
-<<<<<<< HEAD
-# Real-Estate-Property-Management-System
-=======
->>>>>>> Stashed changes
-# Real Estate Property Management
+# Real Estate Property Management System
 
-Production-oriented Salesforce DX implementation of the junior developer recruitment assessment. The solution manages properties, tenants, lease agreements, vendors, maintenance requests, automated work assignment, lease reminders, and the requested analytics.
+Salesforce DX implementation of the Junior Salesforce Developer mini-project. The solution manages properties, tenants, lease agreements, vendors, maintenance requests, automated vendor assignment, lease-expiry reminders, and the requested reporting dashboard.
 
-## Architecture principles
-
-- Declarative first: validation rules and record-triggered flows own business automation.
-- Apex only where required: keyset server pagination/atomic image creation and concurrency-safe least-workload vendor selection.
-- No triggers or trigger framework: none are necessary.
-- No record types: the requirements do not define divergent processes or page layouts.
-- Private sharing and permission-set-based access.
-- Salesforce Files store multiple property images; no custom image object exists.
-
-## Functional map
+## Implemented requirements
 
 | Requirement | Implementation |
 |---|---|
-| Property list, filters, 25 rows per page | `propertyManager` LWC + keyset-paginated Apex |
-| Property create with mandatory images | Atomic Apex transaction creates `Property__c` and Salesforce Files; internal guard blocks other creation paths |
-| Tenant list | `Tenant__c` tab and All Tenants list view |
-| Task on tenant assignment | `Property Tenant Assignment Task` record-triggered Flow |
-| Lease list/create | `Lease_Agreement__c` tab and list view |
-| Reminder 30 days before end | Scheduled path in `Lease Expiry Reminder` Flow |
-| Least-workload vendor assignment | Maintenance after-save Flow calling one bulkified invocable Apex service |
-| Dashboard | Three source reports and Property Management Overview dashboard |
+| Property tracking | `Property__c` with address, location, type, furnishing, status, rent, description, tenant and mandatory-image controls |
+| Property list and filters | `propertyManager` LWC with server-side 25-record pagination and filters for rent, availability and furnishing status |
+| Property creation with images | LWC and Apex transaction create the property and one or more Salesforce Files; creation is rejected when no image is supplied |
+| Tenant management | `Tenant__c` object, tab and list view; one tenant can be related to multiple properties |
+| Lease-generation task | Record-triggered flow creates a task when a tenant is assigned to a property |
+| Lease agreements | `Lease_Agreement__c` object, tab and list view with terms, rent, property, tenant, start date and end date |
+| Lease expiry email | Scheduled flow sends an email 30 days before the agreement end date |
+| Vendor management | `Vendor__c` object, tab and list view |
+| Maintenance requests | `Maintenance_Request__c` with property, vendor, status and description |
+| Least-workload assignment | Record-triggered flow calls bulkified Apex to assign the vendor with the lowest active workload |
+| Reporting | Reports for expiring leases, maintenance requests by status and property occupancy, combined in a dashboard |
+| Unit testing | Apex tests for property search/creation, vendor assignment and automation behavior |
 
-## Quick start
+## Design
+
+- Validation rules and record-triggered flows handle declarative business rules.
+- Apex is used for server-side pagination, atomic property-and-image creation and concurrency-safe vendor assignment.
+- Salesforce Files support multiple property images without requiring a custom image object.
+- Permission sets provide user and manager access.
+
+## Project structure
+
+- `force-app/` – deployable Salesforce metadata
+- `manifest/` – deployment manifests
+- `config/` – scratch-org definition
+- `scripts/` – optional demo-data and SOQL utilities
+- `docs/` – architecture, deployment, security and testing guidance
+- `diagrams/` – Mermaid architecture and data-model diagrams
+- `tests/` – test execution guidance
+
+## Deploy to a scratch org
 
 ```bash
 sf org create scratch --definition-file config/project-scratch-def.json --alias real-estate-dev --duration-days 30 --set-default
@@ -40,52 +45,21 @@ sf org assign permset --name Real_Estate_Manager --target-org real-estate-dev
 sf org open --target-org real-estate-dev
 ```
 
-Before production deployment, configure Deliverability to **All Email**, verify the default workflow user, and run the acceptance cases in `docs/TEST-PLAN.md`.
+Before validating email automation, set Salesforce Deliverability to **All Email**.
 
-## Repository
-
-- `force-app/` deployable metadata
-- `manifest/` deployment manifest
-- `config/` scratch-org definition
-- `scripts/` sample SOQL and safe demo data
-- `docs/` architecture, security, deployment, testing, and interview notes
-- `diagrams/` source-controlled Mermaid diagrams
-- `data/` data-loading guidance
-- `tests/` test execution guidance
-
-## Tests
+## Run tests
 
 ```bash
 sf apex run test --test-level RunLocalTests --code-coverage --result-format human --wait 20
 ```
 
-The Apex tests cover pagination boundaries, filters, atomic file creation, missing-image rejection, bulk balancing, tie handling, and the no-vendor path. The deployment gate is at least 80% coverage; production target is 90% or higher for the two services.
+The assessment requires at least 80% Apex coverage. The included tests cover pagination and filtering, mandatory-image validation, property creation, bulk vendor balancing, tie handling and the no-vendor scenario.
 
-## GitHub initialization
+## Operational notes
 
-```bash
-git init
-git add .
-git commit -m "Deployment Ready"
-git branch -M main
-git remote add origin https://github.com/<username>/real-estate-property-management.git
-git push -u origin main
-```
+- The LWC limits individual image files to 4.5 MB to stay within synchronous request and heap limits.
+- Property pagination uses a server-side keyset cursor rather than `OFFSET`.
+- Completed and Cancelled maintenance requests are excluded from active vendor workload.
+- The repository includes a screen-recording checklist, but an actual recording must be produced from a deployed Salesforce org.
 
-Recommended commit sequence: `Initial Project Setup`, `Create Property Object`, `Create Tenant Object`, `Implement Property Flow`, `Implement Lease Automation`, `Implement Vendor Assignment`, `Add Email Automation`, `Create Reports`, `Write Test Classes`, `Deployment Ready`.
-
-## Limits and operational notes
-
-- Property images are restricted to 4.5 MB each to keep the synchronous base64 transaction under platform request and heap limits. For larger images, use Salesforce Files after client-side compression or a production-approved external file service.
-- Keyset pagination remains efficient beyond the Salesforce `OFFSET 2000` ceiling. Previous-page cursors are held in the browser session.
-- The vendor service locks candidate vendor rows and deterministically resolves ties. Completed and Cancelled requests do not count as active workload.
-- The assessment also requests a screen recording. A repeatable recording script is provided in `docs/SCREEN-RECORDING-SCRIPT.md`; recording requires a deployed org and is intentionally not fabricated in the repository.
-
-See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) and [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) for the full handoff.
-<<<<<<< Updated upstream
-=======
->>>>>>> 0ef81f0 (Latest updates)
->>>>>>> Stashed changes
-=======
-# Real-Estate-Property-Management-System
->>>>>>> d597f7b6555a53f596392026375eb83b1e504649
+See `docs/ARCHITECTURE.md`, `docs/DEPLOYMENT.md` and `docs/TEST-PLAN.md` for implementation and validation details.
