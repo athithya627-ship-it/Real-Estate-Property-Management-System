@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 <<<<<<< Updated upstream
 =======
 <<<<<<< HEAD
@@ -85,3 +86,6 @@ See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) and [docs/DEPLOYMENT.md](docs/D
 =======
 >>>>>>> 0ef81f0 (Latest updates)
 >>>>>>> Stashed changes
+=======
+# Real-Estate-Property-Management-System
+>>>>>>> d597f7b6555a53f596392026375eb83b1e504649
