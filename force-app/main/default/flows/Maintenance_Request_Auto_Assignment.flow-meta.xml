@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>64.0</apiVersion>
+    <actionCalls><name>Assign_Least_Loaded_Vendor</name><label>Assign Least-Loaded Vendor</label><locationX>176</locationX><locationY>272</locationY><actionName>VendorWorkloadAssignment</actionName><actionType>apex</actionType><flowTransactionModel>CurrentTransaction</flowTransactionModel><inputParameters><name>maintenanceRequestId</name><value><elementReference>$Record.Id</elementReference></value></inputParameters></actionCalls>
+    <environments>Default</environments><interviewLabel>Maintenance Request Auto Assignment {!$Flow.CurrentDateTime}</interviewLabel><label>Maintenance Request Auto Assignment</label><processMetadataValues><name>BuilderType</name><value><stringValue>LightningFlowBuilder</stringValue></value></processMetadataValues><processType>AutoLaunchedFlow</processType>
+    <start><locationX>50</locationX><locationY>0</locationY><connector><targetReference>Assign_Least_Loaded_Vendor</targetReference></connector><object>Maintenance_Request__c</object><recordTriggerType>Create</recordTriggerType><triggerType>RecordAfterSave</triggerType></start><status>Active</status>
+</Flow>

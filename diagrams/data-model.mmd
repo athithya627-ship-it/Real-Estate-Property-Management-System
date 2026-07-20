@@ -1,0 +1,7 @@
+erDiagram
+  TENANT ||--o{ PROPERTY : rents
+  TENANT ||--o{ LEASE_AGREEMENT : signs
+  PROPERTY ||--o{ LEASE_AGREEMENT : covers
+  PROPERTY ||--o{ MAINTENANCE_REQUEST : has
+  VENDOR ||--o{ MAINTENANCE_REQUEST : services
+  PROPERTY ||--o{ SALESFORCE_FILE : contains

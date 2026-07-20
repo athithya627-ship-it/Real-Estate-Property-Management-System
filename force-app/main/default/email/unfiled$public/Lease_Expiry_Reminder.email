@@ -1,0 +1,6 @@
+Dear {!Lease_Agreement__c.Tenant__c},
+
+This is a reminder that lease agreement {!Lease_Agreement__c.Name} for property {!Lease_Agreement__c.Property__c} expires on {!Lease_Agreement__c.End_Date__c}.
+
+Regards,
+Property Management Team

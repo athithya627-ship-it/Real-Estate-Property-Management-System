@@ -1,0 +1,7 @@
+flowchart LR
+  PM["Property Manager LWC"] --> PC["PropertySearchController"]
+  PC --> P["Property + Salesforce Files"]
+  P --> PF["Tenant Assignment Flow"] --> T["Standard Task"]
+  L["Lease Agreement"] --> LF["30-day Scheduled Path"] --> E["Tenant Email"]
+  M["Maintenance Request"] --> MF["After-save Flow"] --> V["VendorWorkloadAssignment"] --> M
+  R["Reports"] --> D["Property Management Dashboard"]

@@ -1,0 +1,3 @@
+SELECT Id, Name, City__c, Status__c, Rent__c FROM Property__c ORDER BY Name
+SELECT Id, Name, End_Date__c, Tenant__r.Email__c FROM Lease_Agreement__c WHERE End_Date__c = NEXT_N_DAYS:30
+SELECT Status__c, COUNT(Id) requestCount FROM Maintenance_Request__c GROUP BY Status__c
