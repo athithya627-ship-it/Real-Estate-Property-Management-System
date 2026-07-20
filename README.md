@@ -1,3 +1,9 @@
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+# Real-Estate-Property-Management-System
+=======
+>>>>>>> Stashed changes
 # Real Estate Property Management
 
 Production-oriented Salesforce DX implementation of the junior developer recruitment assessment. The solution manages properties, tenants, lease agreements, vendors, maintenance requests, automated work assignment, lease reminders, and the requested analytics.
@@ -75,3 +81,7 @@ Recommended commit sequence: `Initial Project Setup`, `Create Property Object`, 
 - The assessment also requests a screen recording. A repeatable recording script is provided in `docs/SCREEN-RECORDING-SCRIPT.md`; recording requires a deployed org and is intentionally not fabricated in the repository.
 
 See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) and [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) for the full handoff.
+<<<<<<< Updated upstream
+=======
+>>>>>>> 0ef81f0 (Latest updates)
+>>>>>>> Stashed changes
