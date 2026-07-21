@@ -8,30 +8,30 @@ public with sharing class PropertySearchController {
     private static final Integer MAX_IMAGE_BYTES = 4500000;
 
     public class PageResult {
-        @AuraEnabled public List<Property__c> records;
-        @AuraEnabled public Integer totalRecords;
-        @AuraEnabled public Boolean hasMore;
+        @AuraEnabled public List<Property__c> records { get; set; }
+        @AuraEnabled public Integer totalRecords { get; set; }
+        @AuraEnabled public Boolean hasMore { get; set; }
         public PageResult(List<Property__c> records, Integer totalRecords, Boolean hasMore) {
             this.records = records; this.totalRecords = totalRecords; this.hasMore = hasMore;
         }
     }
     public class PropertyInput {
-        @AuraEnabled public String name;
-        @AuraEnabled public String address;
-        @AuraEnabled public String city;
-        @AuraEnabled public String state;
-        @AuraEnabled public String postalCode;
-        @AuraEnabled public String country;
-        @AuraEnabled public String propertyType;
-        @AuraEnabled public String furnishingStatus;
-        @AuraEnabled public String status;
-        @AuraEnabled public Decimal rent;
-        @AuraEnabled public String description;
+        @AuraEnabled public String name { get; set; }
+        @AuraEnabled public String address { get; set; }
+        @AuraEnabled public String city { get; set; }
+        @AuraEnabled public String state { get; set; }
+        @AuraEnabled public String postalCode { get; set; }
+        @AuraEnabled public String country { get; set; }
+        @AuraEnabled public String propertyType { get; set; }
+        @AuraEnabled public String furnishingStatus { get; set; }
+        @AuraEnabled public String status { get; set; }
+        @AuraEnabled public Decimal rent { get; set; }
+        @AuraEnabled public String description { get; set; }
     }
     public class ImageInput {
-        @AuraEnabled public String fileName;
-        @AuraEnabled public String contentType;
-        @AuraEnabled public String base64Data;
+        @AuraEnabled public String fileName { get; set; }
+        @AuraEnabled public String contentType { get; set; }
+        @AuraEnabled public String base64Data { get; set; }
     }
 
     @AuraEnabled(cacheable=true)

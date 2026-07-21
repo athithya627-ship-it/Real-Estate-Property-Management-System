@@ -35,6 +35,26 @@
                     <lightning-textarea name="description" label="Description" required onchange={handleForm}></lightning-textarea>
                     <lightning-input type="file" label="Property Images" accept="image/*" multiple required onchange={handleFiles}></lightning-input>
                     <p class="slds-text-body_small">At least one image is required. Maximum 4.5 MB per image.</p>
+                    <template lwc:if={hasImages}>
+                        <div class="image-preview-grid slds-m-top_small" aria-label="Selected property images">
+                            <template for:each={images} for:item="image" for:index="index">
+                                <article key={image.key} class="image-preview-card">
+                                    <img class="image-preview" src={image.previewUrl} alt={image.fileName}/>
+                                    <div class="image-preview-footer">
+                                        <span class="image-name" title={image.fileName}>{image.fileName}</span>
+                                        <lightning-button-icon
+                                            icon-name="utility:close"
+                                            alternative-text="Remove image"
+                                            title="Remove image"
+                                            size="small"
+                                            data-index={index}
+                                            onclick={removeImage}>
+                                        </lightning-button-icon>
+                                    </div>
+                                </article>
+                            </template>
+                        </div>
+                    </template>
                 </div>
                 <footer class="slds-modal__footer"><lightning-button label="Cancel" onclick={closeModal}></lightning-button><lightning-button class="slds-m-left_small" variant="brand" label="Create" onclick={createProperty} disabled={isSaving}></lightning-button></footer>
             </div>
